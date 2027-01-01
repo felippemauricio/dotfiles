@@ -19,12 +19,30 @@ not change your shell or launch a nested zsh.
 ## `scripts/shell.sh`
 
 Copies `scripts/zshrc` to `~/.dotfiles.zsh` (sourced from `~/.zshrc`, once) and
-`scripts/tmux.conf` to `~/.tmux.conf` (mouse on, plus a large scrollback buffer).
+`scripts/tmux.conf` to `~/.tmux.conf` (mouse on, plus a 50,000-line scrollback buffer).
 The zsh config sets up Homebrew, nvm and pyenv, defines the `ag` alias for ripgrep
 (`rg`) and the `claudio` command (launches Claude Code inside a tmux session for
 agent-team split panes), and opens your `~/Workspace` folder (when it exists) on a
 new shell. The config is also sourced by `languages.sh` under bash with
 `set -euo pipefail`, so it must stay bash-safe.
+
+### Why the tmux scrollback is capped
+
+tmux keeps each pane's history in RAM until the pane closes, and the cost per
+line grows as the buffer fills. Measured with 110-character lines in a
+200-column pane:
+
+| Scrollback lines | tmux memory per pane |
+| ---------------- | -------------------- |
+| 20,000           | 26 MB                |
+| 50,000           | 133 MB               |
+| 200,000          | 1.7 GB               |
+
+The earlier limit of a million lines could take several GB per pane, so a few
+agent-team panes filled the Mac's memory. The limit applies to panes opened
+after the config loads: run `tmux source-file ~/.tmux.conf` (or restart tmux)
+after installing. To free a pane's history without closing it, run
+`tmux clear-history`.
 
 ## `scripts/languages.sh`
 

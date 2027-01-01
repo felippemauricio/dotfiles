@@ -200,5 +200,6 @@ website/.vitepress/dist
 website/.vitepress/cache
 # Git worktrees created by Claude Code sessions
 .claude/worktrees/
+.worktrees/
 # Claude Code local settings
 .claude/settings.local.json

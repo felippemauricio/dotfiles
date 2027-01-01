@@ -144,8 +144,15 @@ The toolchain for building and testing React Native / Expo apps on iOS and Andro
 ## Shell configuration
 
 `scripts/shell.sh` installs the zsh config as `~/.dotfiles.zsh` (sourced from
-`~/.zshrc`) and the tmux config as `~/.tmux.conf` (mouse on, plus a large
-scrollback so you can scroll far up to re-read output). On every new shell it:
+`~/.zshrc`) and the tmux config as `~/.tmux.conf` (mouse on, plus a
+50,000-line scrollback so you can scroll up to re-read output). The scrollback
+is capped because tmux keeps each pane's history in RAM until the pane closes,
+and the cost per line grows with the buffer: measured at 26 MB per pane for
+20,000 lines, 133 MB for 50,000 and 1.7 GB for 200,000. The earlier
+million-line limit could take several GB per pane, so a few agent-team panes
+filled the Mac's memory. The limit applies to panes opened after the config
+loads (`tmux source-file ~/.tmux.conf` or a tmux restart). To free a pane's history without closing it, run
+`tmux clear-history`. On every new shell it:
 
 - loads Homebrew into the environment (Apple Silicon `/opt/homebrew` prefix);
 - initialises **nvm** and automatically switches to the Node version in a
