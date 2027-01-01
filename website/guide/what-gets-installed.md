@@ -87,7 +87,7 @@ A mix of Homebrew **formulae** (apfel, codeburn, ollama, opencode) and **casks**
 ## 🐚 Shell — Oh My Zsh
 
 - **[Oh My Zsh](https://ohmyz.sh/)** <img src="/images/tools/oh-my-zsh.png" width="18" align="top" /> — community framework for managing your zsh configuration (themes, plugins, sensible defaults).
-- **The dotfiles zsh config** (`~/.dotfiles.zsh`) <img src="/images/tools/zsh.png" width="18" align="top" /> — loads Homebrew, initialises **nvm** (with automatic `.nvmrc` switching) and **pyenv**, defines the `ag` alias for ripgrep and the `claudio` command (Claude Code inside a fresh tmux session), and opens your `~/Workspace` (when it exists) on every new shell. A tmux config (`~/.tmux.conf`: mouse on, large scrollback) is installed alongside it. See [The install scripts](/guide/scripts).
+- **The dotfiles zsh config** (`~/.dotfiles.zsh`) <img src="/images/tools/zsh.png" width="18" align="top" /> — loads Homebrew, initialises **nvm** (with automatic `.nvmrc` switching) and **pyenv**, defines the `ag` alias for ripgrep and the `claudio` command (Claude Code inside a fresh tmux session), and opens your `~/Workspace` (when it exists) on every new shell. A tmux config (`~/.tmux.conf`: mouse on, 50,000-line scrollback) is installed alongside it. See [The install scripts](/guide/scripts).
 
 ## 🌐 Browsers
 
